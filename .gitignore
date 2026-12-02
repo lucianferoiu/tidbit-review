@@ -22,3 +22,7 @@ dist/
 # Excludes for npm/pnpm
 node_modules
 node
+
+# Local SQLite databases (the folder is kept, its contents ignored)
+var/db/*
+!var/db/.gitkeep
