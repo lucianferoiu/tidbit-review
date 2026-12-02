@@ -3,7 +3,7 @@
 _Tidbit Review_ is a web application for sharing interesting ideas and tidbits with others, who can help each other learn interesting facts and concepts.
 It features a listing of the most upvoted/hot tidbits shared by users, where a user can comment on, curate and upvote tidbits. It also provides a spaced repetition mechanism to help users remember their favorite tidbits.
 
-Please refer to the `ARCHITECTURE.md` document for an overview.
+Please refer to the `docs/ARCHITECTURE.md` document for an overview.
 
 # Development
 

@@ -6,7 +6,7 @@ It features a listing of the most upvoted/hot tidbits shared by users, where a u
 # Rules for working together
 
 - the development process is an iterative work on small features
-- a new feature is the result of human prompting; it must be documented in the `FEATURES.md` and a new git branch for it will be created
-- when starting the work on a new feature, the @ARCHITECTURE.md file is read to inform on the vision and the technical context
+- a new feature is the result of human prompting; it must be documented in the `./docs/FEATURES.md` and a new git branch for it will be created
+- when starting the work on a new feature, the @docs/ARCHITECTURE.md file is read to inform on the vision and the technical context
 - each feature is first analysed for the best architectural and technical approach, then broken up into small tasks (small enough to impact only a few files and span no more than 10 to 100 lines of code)
-- the code implementing each task is then generated (along a PR) at the explicit prompting of a human, the code is reviewed by a human, and is committed only after all review comments have been iteratively resolved
+- the code implementing each task is then generated (along tests) at the explicit prompting of a human; the changes are run and tested and when all tests succeed the code is reviewed by a human, and is committed only after all review comments have been iteratively resolved
