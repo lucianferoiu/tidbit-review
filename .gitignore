@@ -1,0 +1,24 @@
+target/
+tmp/
+build/
+dist/
+.venv/
+.env/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.DS_Store
+
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+# Excludes for npm/pnpm
+node_modules
+node
