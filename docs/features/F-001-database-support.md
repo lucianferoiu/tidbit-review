@@ -1,6 +1,5 @@
 # F-001: Database support (SQLite & PostgreSQL)
 
-- **Branch:** `feature/database-support`
 - **Goal:** the application starts with a configured relational database instead of failing for lack of a JDBC driver.
 - **Approach:**
   - drivers: `org.xerial:sqlite-jdbc` + `hibernate-community-dialects` (SQLite dialect) and `org.postgresql:postgresql`, all with Boot-managed versions
