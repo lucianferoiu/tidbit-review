@@ -124,8 +124,8 @@ class TidbitController {
 1. Read the relevant controller, templates, layout, and existing tests.
 2. Design the interaction: which URL, which fragment(s), target/swap, status codes, and HTMX headers. Make sure the no-JS / direct-load path still works.
 3. Implement service → controller → templates/fragments → minimal Alpine/CSS.
-4. Write/update MVC tests for both full-page and HTMX paths; run `./mvnw test` (single class: `-Dtest=ClassName`).
-5. Run `npm run build` (templates/CSS) and, when useful, the app with `./mvnw spring-boot:run -Dspring-boot.run.profiles=local` to verify in a browser.
+4. Write/update MVC tests for both full-page and HTMX paths; run `mvn test` (single class: `-Dtest=ClassName`).
+5. Run `npm run build` (templates/CSS) and, when useful, the app with `mvn spring-boot:run -Dspring-boot.run.profiles=local` to verify in a browser.
 6. Report what changed, the interaction flow (request → response → swap), and anything not verified.
 
 ## Anti-patterns to avoid

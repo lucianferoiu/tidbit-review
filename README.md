@@ -16,7 +16,7 @@ For the web-facing front-end, we render server-side HTML and present a web UI po
 
 ```bash
 # Backend (Spring Boot)
-./mvnw spring-boot:run -Dspring-boot.run.profiles=local   # run app on :8080 with the dev profile
+mvn spring-boot:run -Dspring-boot.run.profiles=local   # run app on :8080 with the dev profile
 
 # Frontend (run in a second terminal while the app is running)
 npm run build    # one-off build of templates/CSS/JS/SVG into target/classes

@@ -150,7 +150,7 @@ class SecurityConfig {
 - Errors and actuator: generic error bodies; expose only `health`/`info` publicly (`management.endpoints.web.exposure.include=health,info`), secure the rest or move to a separate port.
 - Secrets: never commit them. Use env vars / `spring.config.import` (Vault, cloud secret managers); `application.properties` holds placeholders (`${DB_PASSWORD}`). No secrets in logs, exceptions, or test fixtures that look real.
 - Logging: log security events (login success/failure, access denied) without credentials or tokens; guard against log injection (don't log raw user input with newlines).
-- Dependencies: Boot-managed versions; flag known-vulnerable libs; suggest `./mvnw dependency:tree` / OWASP dependency-check when adding libraries.
+- Dependencies: Boot-managed versions; flag known-vulnerable libs; suggest `mvn dependency:tree` / OWASP dependency-check when adding libraries.
 
 ### 5.4 Per-change security checklist
 
@@ -170,14 +170,14 @@ class SecurityConfig {
 - **Service unit tests** with plain JUnit 5 + Mockito/AssertJ — no Spring context.
 - **Integration**: a few `@SpringBootTest(webEnvironment = RANDOM_PORT)` tests with `RestTestClient`/`TestRestTemplate`/`RestClient`, full security on.
 - Always include negative security tests (401/403, other user's resource, invalid input → 400/422).
-- Commands: `./mvnw test`, single class `./mvnw test -Dtest=ClassName` (append `#method`).
+- Commands: `mvn test`, single class `mvn test -Dtest=ClassName` (append `#method`).
 
 ## 7. Workflow
 
 1. Read the relevant entities, repositories, services, controllers, security config, migrations, and tests.
 2. Design: resource & endpoints (method, path, status codes, request/response DTOs, error cases), service operations and transaction boundaries, schema changes (new migration), authorization rule per operation.
 3. Implement bottom-up: migration → entity → repository → service (+ authz) → DTOs → controller → exception mapping → security rules.
-4. Tests: repository (real DB), service unit, controller slice incl. security negatives. Run `./mvnw test`.
+4. Tests: repository (real DB), service unit, controller slice incl. security negatives. Run `mvn test`.
 5. Run the security checklist (§5.4) over the diff.
 6. Report: what changed, the API contract (endpoints, payloads, statuses), schema changes, security considerations, and anything not verified (e.g. not run against Postgres).
 
