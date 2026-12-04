@@ -22,6 +22,6 @@
 ## Tasks
 
 - [x] add this feature doc and its `FEATURES.md` entry; update ARCHITECTURE.md to package-by-responsibility
-- [ ] add `spring-boot-starter-validation` and `spring-boot-starter-data-jpa-test` (test) to `pom.xml`; `contextLoads` still passes
+- [x] add `spring-boot-starter-validation` and `spring-boot-starter-data-jpa-test` (test) to `pom.xml`; `contextLoads` still passes
 - [ ] `repo/TidbitRepositoryTest` first, then `entity/Trust`, `entity/Tidbit`, `repo/TidbitRepository`
 - [ ] `svc/TidbitServiceTest` first, then `svc/TidbitService`, `svc/TidbitNotFoundException`
