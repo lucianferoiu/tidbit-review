@@ -10,8 +10,9 @@ F-001 used SQLite for development and tests and PostgreSQL for production. In F-
 
 ## Decision
 
-- Use **PostgreSQL** everywhere: a local server for development, **Testcontainers** for tests, the configured server in production.
+- Use **PostgreSQL 19** everywhere: a local server for development, **Testcontainers** for tests, the configured server in production.
 - Manage the schema with **Flyway** migrations in `src/main/resources/db/migration`; Hibernate only validates it (`ddl-auto=validate`).
+- In production, migrations run as a schema-owner user; the app's own user only reads and writes data.
 
 ## Consequences
 

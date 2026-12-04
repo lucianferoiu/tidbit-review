@@ -111,6 +111,18 @@ class TidbitRepositoryTest {
     assertInvalid(tidbit);
   }
 
+  @Test
+  void databaseRejectsUnknownTrust() {
+    // native SQL skips Bean Validation, so only the migration's CHECK constraint can reject it
+    var insert = em.getEntityManager().createNativeQuery("""
+        INSERT INTO tidbit (content, ai_generated, trust, score, created_at, updated_at)
+        VALUES ('Some fact.', false, 'BOGUS', 0, now(), now())
+        """);
+
+    var error = assertThrows(org.hibernate.exception.ConstraintViolationException.class, insert::executeUpdate);
+    assertThat(error.getConstraintName()).isEqualTo("tidbit_trust_check");
+  }
+
   private void assertInvalid(Tidbit tidbit) {
     assertThrows(ConstraintViolationException.class, () -> repository.saveAndFlush(tidbit));
   }
