@@ -14,5 +14,5 @@
 
 - [x] add this feature doc, its `FEATURES.md` entry and ADR 002; update ARCHITECTURE.md and README.md
 - [x] Testcontainers: test dependencies, `TestcontainersConfiguration`, tests switched from the `test` profile; all tests pass on PostgreSQL
-- [ ] Flyway: dependencies, `V1__create_tidbit.sql`, `ddl-auto=validate` everywhere; tests pass against the migrated schema
+- [x] Flyway: dependencies, `V1__create_tidbit.sql`, `ddl-auto=validate` everywhere; tests pass against the migrated schema
 - [ ] remove SQLite: `local` points to PostgreSQL, SQLite dependencies, `PatchedSQLiteDialect` and `application-test.properties` removed; the app starts with `local`
