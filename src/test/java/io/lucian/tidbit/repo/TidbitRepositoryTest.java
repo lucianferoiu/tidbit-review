@@ -67,6 +67,14 @@ class TidbitRepositoryTest {
   }
 
   @Test
+  void acceptsDetailsOf2000Characters() {
+    Tidbit tidbit = new Tidbit("Some fact.", Trust.OTHER);
+    tidbit.setDetails("a".repeat(2000));
+
+    assertThat(repository.saveAndFlush(tidbit).getDetails()).hasSize(2000);
+  }
+
+  @Test
   void rejectsBlankContent() {
     assertInvalid(new Tidbit("   ", Trust.OTHER));
   }

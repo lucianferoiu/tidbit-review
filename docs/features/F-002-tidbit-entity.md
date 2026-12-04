@@ -3,7 +3,7 @@
 - **Goal:** add the core domain entity, `Tidbit`, with its persistence and service layer, as a base for later features (UI, upvoting, reviews).
 - **Out of scope:** author (waits for the User feature), UI, score computation.
 - **Approach:**
-  - packages by responsibility: `entity` (`Tidbit`, `Trust`), `repo` (`TidbitRepository`), `svc` (`TidbitService`, `TidbitNotFoundException`)
+  - packages by responsibility: `entity` (`Tidbit`, `Trust`), `dto` (`TidbitDto`), `repo` (`TidbitRepository`), `svc` (`TidbitService`, `TidbitNotFoundException`)
   - `Tidbit` fields:
     - `id`: `Long`, DB-generated (IDENTITY)
     - `content`: required, max 500 Unicode characters (`@CodePointLength`)
@@ -14,8 +14,8 @@
     - `score`: int, default 0
     - `createdAt`, `updatedAt`: Hibernate timestamps
   - `trust` and `aiGenerated` are independent
-  - Bean Validation on the entity, enforced by JPA on persist and update
-  - `TidbitService` (transactional): create, findById, update (throws `TidbitNotFoundException` for an unknown id), delete; no score changes yet
+  - Bean Validation on `TidbitDto`, checked when a service method is called (`@Validated`/`@Valid`); the entity keeps the same constraints as a last line of defence, enforced by JPA
+  - `TidbitService` (transactional) takes and returns `TidbitDto`: create, findById, update (throws `TidbitNotFoundException` for an unknown id), delete (no-op for an unknown id); input id, score and timestamps are ignored; no score changes yet
   - tests: `@DataJpaTest` on the in-memory SQLite `test` profile
   - `config/PatchedSQLiteDialect` (used by the `local` and `test` profiles) works around a Hibernate 7.4 DDL bug that leaves SQLite identity columns untyped, so ids would be NULL
 - **Follow-ups:** author relation, once users exist; score algorithm; Flyway migration before the `prod` profile is used (see F-001).
@@ -26,3 +26,4 @@
 - [x] add `spring-boot-starter-validation` and `spring-boot-starter-data-jpa-test` (test) to `pom.xml`; `contextLoads` still passes
 - [x] `repo/TidbitRepositoryTest` first, then `entity/Trust`, `entity/Tidbit`, `repo/TidbitRepository`
 - [x] `svc/TidbitServiceTest` first, then `svc/TidbitService`, `svc/TidbitNotFoundException`
+- [x] review fixes: `dto/TidbitDto` record as the service's input/output, validated on the service call
