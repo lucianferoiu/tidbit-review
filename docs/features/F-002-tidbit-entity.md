@@ -17,11 +17,12 @@
   - Bean Validation on the entity, enforced by JPA on persist and update
   - `TidbitService` (transactional): create, findById, update (throws `TidbitNotFoundException` for an unknown id), delete; no score changes yet
   - tests: `@DataJpaTest` on the in-memory SQLite `test` profile
+  - `config/PatchedSQLiteDialect` (used by the `local` and `test` profiles) works around a Hibernate 7.4 DDL bug that leaves SQLite identity columns untyped, so ids would be NULL
 - **Follow-ups:** author relation, once users exist; score algorithm; Flyway migration before the `prod` profile is used (see F-001).
 
 ## Tasks
 
 - [x] add this feature doc and its `FEATURES.md` entry; update ARCHITECTURE.md to package-by-responsibility
 - [x] add `spring-boot-starter-validation` and `spring-boot-starter-data-jpa-test` (test) to `pom.xml`; `contextLoads` still passes
-- [ ] `repo/TidbitRepositoryTest` first, then `entity/Trust`, `entity/Tidbit`, `repo/TidbitRepository`
+- [x] `repo/TidbitRepositoryTest` first, then `entity/Trust`, `entity/Tidbit`, `repo/TidbitRepository`
 - [ ] `svc/TidbitServiceTest` first, then `svc/TidbitService`, `svc/TidbitNotFoundException`
