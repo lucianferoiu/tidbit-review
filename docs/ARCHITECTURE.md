@@ -64,7 +64,7 @@ C4Container
 ### Container Responsibilities
 
 - **Spring Boot Web Application:** Monolith with packages split by responsibility, not by feature: `mvc` (controllers), `svc` (services), `entity` (JPA entities), `dto` (one record per entity; services take and return these, so entities never leave the service layer), `repo` (repositories), `config` (configuration), `client` (external service clients). Uses **Thymeleaf** for full-page layouts and **HTMX** (`hx-get`, `hx-post`, `hx-swap`) to return HTML fragments for interactive UI updates without a heavy SPA framework. Styled with **Tailwind CSS** (compiled during the Maven/Gradle build).
-- **PostgreSQL:** Source of truth. Schema migrations are managed automatically via **Flyway** (or Liquibase) on startup.
+- **PostgreSQL:** Source of truth. The schema is managed by **Flyway** migrations (`src/main/resources/db/migration`), applied on startup; Hibernate only validates the schema. All environments (dev, test, prod) use PostgreSQL; tests run it via Testcontainers.
 - **Redis:** Decouples session state from the JVM (allowing zero-downtime restarts or horizontal scaling) and caches expensive read queries.
 
 ---

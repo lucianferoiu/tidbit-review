@@ -60,6 +60,15 @@
           <groupId>org.springframework.boot</groupId>
           <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
+        <!-- Schema migrations, applied on startup -->
+        <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+          <groupId>org.flywaydb</groupId>
+          <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
         <dependency>
           <groupId>org.springframework.boot</groupId>
           <artifactId>spring-boot-starter-validation</artifactId>
@@ -69,16 +78,18 @@
           <artifactId>spring-boot-starter-data-jpa-test</artifactId>
           <scope>test</scope>
         </dependency>
-        <!-- Database drivers: SQLite for development and tests, PostgreSQL for production -->
+        <!-- Tests run against a throwaway PostgreSQL container -->
         <dependency>
-            <groupId>org.xerial</groupId>
-            <artifactId>sqlite-jdbc</artifactId>
-            <scope>runtime</scope>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-testcontainers</artifactId>
+          <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.hibernate.orm</groupId>
-            <artifactId>hibernate-community-dialects</artifactId>
+          <groupId>org.testcontainers</groupId>
+          <artifactId>testcontainers-postgresql</artifactId>
+          <scope>test</scope>
         </dependency>
+        <!-- Database driver: PostgreSQL in all environments -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
