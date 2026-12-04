@@ -21,7 +21,7 @@ createuser tidbit && createdb -O tidbit tidbit_dev
 # Container runtime for the tests (Testcontainers); with Podman:
 podman machine init && podman machine start
 export DOCKER_HOST="unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"
-# only if Testcontainers' Ryuk container fails under rootless Podman:
+# Testcontainers' Ryuk (cleanup) container does not start under rootless Podman; Spring stops the containers itself
 export TESTCONTAINERS_RYUK_DISABLED=true
 ```
 

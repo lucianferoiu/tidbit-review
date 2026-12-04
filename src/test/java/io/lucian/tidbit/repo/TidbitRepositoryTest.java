@@ -3,6 +3,7 @@ package io.lucian.tidbit.repo;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.lucian.tidbit.TestcontainersConfiguration;
 import io.lucian.tidbit.entity.Tidbit;
 import io.lucian.tidbit.entity.Trust;
 import jakarta.validation.ConstraintViolationException;
@@ -11,10 +12,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.context.annotation.Import;
 
-@DataJpaTest
-@ActiveProfiles("test")
+@DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=create")
+@Import(TestcontainersConfiguration.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class TidbitRepositoryTest {
 
