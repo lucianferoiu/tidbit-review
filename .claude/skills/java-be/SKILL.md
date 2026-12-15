@@ -165,7 +165,7 @@ class SecurityConfig {
 
 - **Slice tests:**
   - `@WebMvcTest(TidbitApiController.class)` + `MockMvcTester` with `@MockitoBean` services; assert status, JSON (`$.title`), Problem Details shape, and security (`with(jwt())`, `with(user(...))`, `@WithMockUser`, `with(csrf())`). Import the real `SecurityConfig` so rules are tested.
-  - `@DataJpaTest` for repositories/queries — against the **real database engine** via Testcontainers (`@ServiceConnection PostgreSQLContainer`, `@AutoConfigureTestDatabase(replace = NONE)`) so migrations and dialect-specific SQL are exercised. H2 hides Postgres behavior; avoid it unless the project already uses it.
+  - `@DataJpaTest` for repositories/queries — against the **real database engine** against the dedicated test database from `src/test/resources/application.properties` (`@AutoConfigureTestDatabase(replace = NONE)`) so migrations and dialect-specific SQL are exercised. H2 hides Postgres behavior; avoid it unless the project already uses it.
   - `@DataRedisTest` with a Redis Testcontainer (`@ServiceConnection`).
 - **Service unit tests** with plain JUnit 5 + Mockito/AssertJ — no Spring context.
 - **Integration**: a few `@SpringBootTest(webEnvironment = RANDOM_PORT)` tests with `RestTestClient`/`TestRestTemplate`/`RestClient`, full security on.

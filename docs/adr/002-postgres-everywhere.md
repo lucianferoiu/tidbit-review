@@ -10,7 +10,7 @@ F-001 used SQLite for development and tests and PostgreSQL for production. In F-
 
 ## Decision
 
-- Use **PostgreSQL 19** everywhere: a local server for development, **Testcontainers** for tests, the configured server in production.
+- Use **PostgreSQL 19** everywhere: a local server for development (`tidbit_dev`) and tests (`tidbit_tst`), the configured server in production. Tests originally used Testcontainers; [F-004](../features/F-004-external-test-db.md) replaced them with the external database.
 - Manage the schema with **Flyway** migrations in `src/main/resources/db/migration`; Hibernate only validates it (`ddl-auto=validate`).
 - In production, migrations run as a schema-owner user; the app's own user only reads and writes data.
 
@@ -24,5 +24,5 @@ F-001 used SQLite for development and tests and PostgreSQL for production. In F-
 
 ### Negative / Trade-offs
 
-- Developers need a local PostgreSQL server and a container runtime (Docker or Podman) to run the tests.
+- Developers need a local PostgreSQL server with both databases to run the tests; tests share a persistent database, so they must clean up after themselves (e.g. transactional rollback).
 - Every entity change needs a matching migration.
