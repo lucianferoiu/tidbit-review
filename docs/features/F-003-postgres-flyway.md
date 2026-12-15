@@ -3,7 +3,7 @@
 - **Goal:** run every environment on PostgreSQL and manage the schema with Flyway migrations; remove SQLite (see [ADR 002](../adr/002-postgres-everywhere.md)).
 - **Approach:**
   - `local`: local PostgreSQL server, `jdbc:postgresql://localhost:5432/tidbit_dev`, user `tidbit`, password from `DB_PASSWORD` (empty by default)
-  - tests: Testcontainers `postgres:19-alpine`, wired by a shared `TestcontainersConfiguration` (`@ServiceConnection`); the `test` profile is dropped
+  - tests (superseded by F-004): Testcontainers `postgres:19-alpine`, wired by a shared `TestcontainersConfiguration` (`@ServiceConnection`); the `test` profile is dropped
   - `prod`: unchanged (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`)
   - schema: Flyway migrations in `src/main/resources/db/migration`, starting with `V1__create_tidbit.sql`; `ddl-auto=validate` in all profiles
   - SQLite removed: drivers, community dialects, `PatchedSQLiteDialect`, datasource settings, the `var/db/` folder
