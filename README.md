@@ -19,7 +19,11 @@ For the web-facing front-end, we render server-side HTML and present a web UI po
 createuser tidbit && createdb -O tidbit tidbit_dev && createdb -O tidbit tidbit_tst
 ```
 
-The `local` profile and the tests connect to `localhost:5432/tidbit_dev` and `tidbit_tst` as `tidbit`; set `DB_PASSWORD` if your server requires one.
+The `local` profile and the tests connect to `localhost:5432/tidbit_dev` and `tidbit_tst` as `tidbit`; set `DB_PASSWORD` if your server requires one. Tests use the `test` profile and refuse to start on any other database.
+
+Tests share the persistent `tidbit_tst` database, so they must leave no data behind: use `@DataJpaTest` (rolls back) and never `@Commit`; clean up explicitly in any test that has to commit.
+
+CI and fresh clones need a PostgreSQL server with `tidbit_tst` (e.g. a CI service container) to run the tests.
 
 The `prod` profile connects as `DB_USERNAME` (read/write data only) and runs Flyway migrations as `DB_MIGRATION_USERNAME` (owns the schema); both passwords come from the environment too.
 

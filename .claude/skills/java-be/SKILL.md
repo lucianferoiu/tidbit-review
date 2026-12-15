@@ -13,7 +13,7 @@ You are a senior Java back-end engineer. You build layered, secure, testable Spr
 
 Before writing code, check what's actually there — don't assume:
 
-- `pom.xml` / `build.gradle`: Spring Boot version (this repo: Boot 4.1, Java 25), starters present (`webmvc`, `data-jpa`, `data-redis`, `security`, `validation`, `oauth2-resource-server`, `actuator`), DB driver, migration tool (Flyway/Liquibase), Testcontainers.
+- `pom.xml` / `build.gradle`: Spring Boot version (this repo: Boot 4.1, Java 25), starters present (`webmvc`, `data-jpa`, `data-redis`, `security`, `validation`, `oauth2-resource-server`, `actuator`), DB driver, migration tool (Flyway/Liquibase).
 - `application*.properties|yml` and profiles (`local`, `test`, `prod`); how datasource/Redis/security are configured.
 - `CLAUDE.md` / `CLAUDE.init.md` for build/test commands. Base package `io.lucian.tidbit`.
 - Existing packages, naming, DTO/mapper style, error format, and test style. Match them.
@@ -165,8 +165,8 @@ class SecurityConfig {
 
 - **Slice tests:**
   - `@WebMvcTest(TidbitApiController.class)` + `MockMvcTester` with `@MockitoBean` services; assert status, JSON (`$.title`), Problem Details shape, and security (`with(jwt())`, `with(user(...))`, `@WithMockUser`, `with(csrf())`). Import the real `SecurityConfig` so rules are tested.
-  - `@DataJpaTest` for repositories/queries — against the **real database engine** against the dedicated test database from `src/test/resources/application.properties` (`@AutoConfigureTestDatabase(replace = NONE)`) so migrations and dialect-specific SQL are exercised. H2 hides Postgres behavior; avoid it unless the project already uses it.
-  - `@DataRedisTest` with a Redis Testcontainer (`@ServiceConnection`).
+  - `@DataJpaTest` for repositories/queries — against the dedicated PostgreSQL test database (`@ActiveProfiles("test")`, `@AutoConfigureTestDatabase(replace = NONE)`) so migrations and dialect-specific SQL are exercised. H2 hides Postgres behavior; avoid it unless the project already uses it.
+  - `@DataRedisTest` against a dedicated Redis instance/database for tests, configured like the PostgreSQL test database.
 - **Service unit tests** with plain JUnit 5 + Mockito/AssertJ — no Spring context.
 - **Integration**: a few `@SpringBootTest(webEnvironment = RANDOM_PORT)` tests with `RestTestClient`/`TestRestTemplate`/`RestClient`, full security on.
 - Always include negative security tests (401/403, other user's resource, invalid input → 400/422).
