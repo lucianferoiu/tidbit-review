@@ -7,7 +7,7 @@ dist/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .DS_Store
-
+.atlas/
 
 ### IntelliJ IDEA ###
 .idea

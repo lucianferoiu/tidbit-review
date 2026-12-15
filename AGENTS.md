@@ -12,3 +12,5 @@ It features a listing of the most upvoted/hot tidbits shared by users, where a u
 - the code implementing each task is then generated (along tests) at the explicit prompting of a human; tests are generated first, then the code to make the tests pass; when all tests succeed the code is reviewed by a human, and is committed only after all review comments have been iteratively resolved
 - after all tasks of a feature are finished, a code review is initiated; the code review focuses on security, simplicity and clarity of code and challenging the implemented solution
 - feature branches are merged into `main` with a reference to the feature documentation file in the message and then deleted
+- commit messages and feature documentation should be concise and focus on the _why_ rather than the _how_
+- always ask me questions until you are at least 95% sure you understand what I asked
